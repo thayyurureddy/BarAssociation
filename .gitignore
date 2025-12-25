@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+
+# Misc
+.DS_Store
+.env
+.npm
+*.log
+
+# Database
+*.db
+*.sqlite
+back-end/bar_association.db
+
+# Editors
+.vscode/
+.idea/
