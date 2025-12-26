@@ -73,34 +73,27 @@ const Layout = () => {
     });
 
     return (
-        <div style={{ minHeight: '100vh', background: 'var(--background)' }}>
+        <div className="layout-root">
             {/* Navigation Bar */}
-            <nav style={{
-                background: 'var(--surface)',
-                borderBottom: '1px solid #e2e8f0',
-                position: 'sticky',
-                top: 0,
-                zIndex: 50,
-                boxShadow: 'var(--shadow-sm)'
-            }}>
-                <div className="container" style={{ height: '70px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-sm)' }}>
-                        <div style={{ color: 'var(--primary)' }}><Scale size={28} /></div>
-                        <span style={{ fontWeight: 700, fontSize: '1.25rem', fontFamily: 'Playfair Display', color: 'var(--primary)' }}>
+            <nav className="navbar">
+                <div className="container nav-container">
+                    <div className="brand">
+                        <div className="brand-icon"><Scale size={28} /></div>
+                        <span className="brand-text">
                             L.A.A.
                         </span>
-                        <span style={{ display: 'none', md: { display: 'block' }, color: 'var(--text-light)', borderLeft: '1px solid #e2e8f0', paddingLeft: '1rem', marginLeft: '0.5rem' }}>
+                        <span className="brand-subtitle">
                             Legal Advocates Associates
                         </span>
                     </div>
 
                     {/* Desktop Menu */}
-                    <div style={{ display: 'none', gap: 'var(--spacing-sm)', '@media (min-width: 768px)': { display: 'flex' } }} className="desktop-menu">
+                    <div className="desktop-menu">
                         {menuItems.map((item) => (
                             <NavLink
                                 key={item.name}
                                 to={item.path}
-                                style={navLinkStyle}
+                                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                             >
                                 <item.icon size={18} />
                                 {item.name}
@@ -108,7 +101,7 @@ const Layout = () => {
                         ))}
                         <button
                             onClick={handleLogout}
-                            style={{ padding: '0.5rem', color: '#ef4444', marginLeft: '1rem', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                            className="logout-btn"
                             title="Logout"
                         >
                             <LogOut size={20} />
@@ -119,33 +112,22 @@ const Layout = () => {
                     <button
                         className="mobile-toggle"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        style={{ padding: '0.5rem', color: 'var(--primary)', background: 'transparent', border: 'none', cursor: 'pointer' }}
                     >
                         {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
                 </div>
             </nav>
 
-            <style>{`
-        @media (min-width: 768px) {
-          .mobile-toggle { display: none !important; }
-          .desktop-menu { display: flex !important; }
-        }
-        @media (max-width: 767px) {
-          .desktop-menu { display: none !important; }
-        }
-      `}</style>
-
             {/* Mobile Menu Dropdown */}
             {isMobileMenuOpen && (
-                <div style={{ background: 'var(--surface)', borderBottom: '1px solid #e2e8f0', padding: '1rem' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div className="mobile-menu-dropdown">
+                    <div className="mobile-menu-list">
                         {menuItems.map((item) => (
                             <NavLink
                                 key={item.name}
                                 to={item.path}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                style={mobileNavLinkStyle}
+                                className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
                             >
                                 <item.icon size={18} />
                                 {item.name}
@@ -153,21 +135,7 @@ const Layout = () => {
                         ))}
                         <button
                             onClick={handleLogout}
-                            style={{
-                                padding: '0.75rem',
-                                textAlign: 'left',
-                                borderRadius: 'var(--radius-md)',
-                                color: '#ef4444',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.75rem',
-                                borderTop: '1px solid #f1f5f9',
-                                marginTop: '0.5rem',
-                                background: 'transparent',
-                                border: 'none',
-                                width: '100%',
-                                cursor: 'pointer'
-                            }}
+                            className="mobile-logout-btn"
                         >
                             <LogOut size={18} />
                             Logout
@@ -177,7 +145,7 @@ const Layout = () => {
             )}
 
             {/* Main Content */}
-            <main className="container" style={{ padding: 'var(--spacing-lg) var(--spacing-sm)' }}>
+            <main className="container main-content">
                 <Outlet />
             </main>
         </div>

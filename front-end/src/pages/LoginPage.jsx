@@ -45,58 +45,45 @@ const LoginPage = () => {
     };
 
     return (
-        <div style={{
-            minHeight: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%)',
-            padding: 'var(--spacing-md)'
-        }}>
-            <div className="glass-panel" style={{
-                width: '100%',
-                maxWidth: '400px',
-                padding: 'var(--spacing-xl)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--spacing-lg)'
-            }}>
-                <div style={{ textAlign: 'center' }}>
-                    <h1 style={{ color: 'var(--primary)', marginBottom: 'var(--spacing-xs)', fontSize: '2rem' }}>Welcome</h1>
-                    <p style={{ color: 'var(--text-light)' }}>Legal Advocates Associates</p>
+    return (
+        <div className="login-page">
+            <div className="glass-panel login-card">
+                <div className="login-header">
+                    <h1 className="login-title">Welcome</h1>
+                    <p className="login-subtitle">Legal Advocates Associates</p>
                 </div>
 
-                <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>
+                <form onSubmit={handleLogin} className="login-form">
                     <div>
-                        <div style={{ position: 'relative' }}>
-                            <User size={20} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light)' }} />
+                        <div className="input-group">
+                            <User size={20} className="input-icon" />
                             <input
                                 type="text"
                                 name="username"
                                 placeholder="Username"
                                 value={formData.username}
                                 onChange={handleChange}
-                                style={{ paddingLeft: '3rem' }}
+                                className="login-input"
                                 required
                             />
                         </div>
                     </div>
                     <div>
-                        <div style={{ position: 'relative' }}>
-                            <Lock size={20} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light)' }} />
+                        <div className="input-group">
+                            <Lock size={20} className="input-icon" />
                             <input
                                 type="password"
                                 name="password"
                                 placeholder="Password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                style={{ paddingLeft: '3rem' }}
+                                className="login-input"
                                 required
                             />
                         </div>
                     </div>
 
-                    {error && <p style={{ color: '#ef4444', fontSize: '0.875rem', textAlign: 'center' }}>{error}</p>}
+                    {error && <p className="error-msg">{error}</p>}
 
                     <button type="submit" className="btn btn-accent" style={{ width: '100%', justifyContent: 'center', marginTop: 'var(--spacing-sm)' }}>
                         Sign In <ArrowRight size={18} style={{ marginLeft: '0.5rem' }} />

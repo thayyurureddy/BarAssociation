@@ -110,58 +110,50 @@ const UserManagement = () => {
     if (isLoading) return <div style={{ padding: '2rem' }}>Loading...</div>;
 
     return (
-        <div style={{ padding: 'var(--spacing-xl)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-lg)' }}>
+        <div className="page-container">
+            <div className="page-header">
                 <h2>User Management</h2>
                 <button
                     onClick={openCreate}
-                    className="btn btn-accent"
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                    className="btn btn-accent create-btn"
                 >
                     <Plus size={18} /> Create User
                 </button>
             </div>
 
-            <div className="glass-panel" style={{ background: 'white', overflow: 'hidden' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+            <div className="glass-panel table-container">
+                <table className="data-table">
+                    <thead className="table-head">
                         <tr>
-                            <th style={{ padding: '1rem', textAlign: 'left' }}>Username</th>
-                            <th style={{ padding: '1rem', textAlign: 'left' }}>Role</th>
-                            <th style={{ padding: '1rem', textAlign: 'left' }}>Last Login</th>
-                            <th style={{ padding: '1rem', textAlign: 'right' }}>Actions</th>
+                            <th className="table-th">Username</th>
+                            <th className="table-th">Role</th>
+                            <th className="table-th">Last Login</th>
+                            <th className="table-th-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {users.map(user => (
-                            <tr key={user.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                <td style={{ padding: '1rem', fontWeight: 500 }}>{user.username}</td>
-                                <td style={{ padding: '1rem', textTransform: 'capitalize' }}>
-                                    <span style={{
-                                        padding: '0.25rem 0.75rem',
-                                        borderRadius: '999px',
-                                        fontSize: '0.75rem',
-                                        fontWeight: 600,
-                                        background: user.role === 'admin' ? '#fef9c3' : user.role === 'advocate' ? '#dcfce7' : '#e0f2fe',
-                                        color: user.role === 'admin' ? '#854d0e' : user.role === 'advocate' ? '#166534' : '#0369a1'
-                                    }}>
+                            <tr key={user.id} className="table-row">
+                                <td className="table-td table-username">{user.username}</td>
+                                <td className="table-td text-capitalize">
+                                    <span className={`badge badge-${user.role}`}>
                                         {user.role}
                                     </span>
                                 </td>
-                                <td style={{ padding: '1rem', color: '#64748b' }}>
+                                <td className="table-td-muted">
                                     {user.last_login_at ? new Date(user.last_login_at).toLocaleString() : 'Never'}
                                 </td>
-                                <td style={{ padding: '1rem', textAlign: 'right' }}>
+                                <td className="action-cell">
                                     <button
                                         onClick={() => openEdit(user)}
-                                        style={{ marginRight: '0.5rem', padding: '0.5rem', color: '#64748b', background: 'none', border: 'none', cursor: 'pointer' }}
+                                        className="icon-btn icon-btn-edit"
                                         title="Edit"
                                     >
                                         <Edit2 size={18} />
                                     </button>
                                     <button
                                         onClick={() => handleDelete(user.id)}
-                                        style={{ padding: '0.5rem', color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer' }}
+                                        className="icon-btn icon-btn-delete"
                                         title="Delete"
                                     >
                                         <Trash2 size={18} />
@@ -175,33 +167,30 @@ const UserManagement = () => {
 
             {/* Modal */}
             {isModalOpen && (
-                <div style={{
-                    position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100
-                }}>
-                    <div style={{ background: 'white', padding: '2rem', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '400px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+                <div className="modal-overlay">
+                    <div className="modal-content">
+                        <div className="modal-header">
                             <h3>{editingUser ? 'Edit User' : 'Create New User'}</h3>
-                            <button onClick={() => setIsModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}><X size={24} /></button>
+                            <button onClick={() => setIsModalOpen(false)} className="close-btn"><X size={24} /></button>
                         </div>
 
-                        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        <form onSubmit={handleSubmit} className="modal-form">
                             <div>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Username</label>
+                                <label className="form-label">Username</label>
                                 <input
                                     type="text"
                                     value={formData.username}
                                     onChange={e => setFormData({ ...formData, username: e.target.value })}
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid #e2e8f0' }}
+                                    className="form-input"
                                     required
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Role</label>
+                                <label className="form-label">Role</label>
                                 <select
                                     value={formData.role}
                                     onChange={e => setFormData({ ...formData, role: e.target.value })}
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid #e2e8f0' }}
+                                    className="form-input"
                                 >
                                     <option value="admin">Admin</option>
                                     <option value="advocate">Advocate</option>
@@ -209,21 +198,21 @@ const UserManagement = () => {
                                 </select>
                             </div>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
+                                <label className="form-label">
                                     {editingUser ? 'New Password (leave blank to keep)' : 'Password'}
                                 </label>
                                 <input
                                     type="password"
                                     value={formData.password}
                                     onChange={e => setFormData({ ...formData, password: e.target.value })}
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid #e2e8f0' }}
+                                    className="form-input"
                                     required={!editingUser}
                                 />
                             </div>
 
-                            {error && <p style={{ color: '#ef4444', fontSize: '0.9rem' }}>{error}</p>}
+                            {error && <p className="error-msg">{error}</p>}
 
-                            <button type="submit" className="btn btn-accent" style={{ marginTop: '1rem', justifyContent: 'center' }}>
+                            <button type="submit" className="btn btn-accent save-btn">
                                 <Save size={18} style={{ marginRight: '0.5rem' }} /> Save User
                             </button>
                         </form>
