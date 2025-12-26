@@ -33,7 +33,7 @@ const UserManagement = () => {
         }
 
         try {
-            const res = await fetch('http://localhost:5000/api/users');
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users`);
             if (res.ok) {
                 const data = await res.json();
                 setUsers(data.users);
@@ -50,8 +50,8 @@ const UserManagement = () => {
         setError('');
 
         const url = editingUser
-            ? `http://localhost:5000/api/users/${editingUser.id}`
-            : 'http://localhost:5000/api/users';
+            ? `${import.meta.env.VITE_API_BASE_URL}/api/users/${editingUser.id}`
+            : `${import.meta.env.VITE_API_BASE_URL}/api/users`;
 
         const method = editingUser ? 'PUT' : 'POST';
 
@@ -87,7 +87,7 @@ const UserManagement = () => {
         if (!window.confirm('Are you sure you want to delete this user?')) return;
 
         try {
-            await fetch(`http://localhost:5000/api/users/${id}`, { method: 'DELETE' });
+            await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users/${id}`, { method: 'DELETE' });
             fetchUsers();
         } catch (err) {
             console.error(err);
