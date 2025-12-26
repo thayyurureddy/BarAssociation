@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Trash2, Edit2, Save, X } from 'lucide-react';
 
 const UserManagement = () => {
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api-serices.onrender.com';
     const navigate = useNavigate();
     const [users, setUsers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -33,7 +34,7 @@ const UserManagement = () => {
         }
 
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users`);
+            const res = await fetch(`${API_BASE_URL}/api/users`);
             if (res.ok) {
                 const data = await res.json();
                 setUsers(data.users);
@@ -50,8 +51,8 @@ const UserManagement = () => {
         setError('');
 
         const url = editingUser
-            ? `${import.meta.env.VITE_API_BASE_URL}/api/users/${editingUser.id}`
-            : `${import.meta.env.VITE_API_BASE_URL}/api/users`;
+            ? `${API_BASE_URL}/api/users/${editingUser.id}`
+            : `${API_BASE_URL}/api/users`;
 
         const method = editingUser ? 'PUT' : 'POST';
 
@@ -87,7 +88,7 @@ const UserManagement = () => {
         if (!window.confirm('Are you sure you want to delete this user?')) return;
 
         try {
-            await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users/${id}`, { method: 'DELETE' });
+            await fetch(`${API_BASE_URL}/api/users/${id}`, { method: 'DELETE' });
             fetchUsers();
         } catch (err) {
             console.error(err);
