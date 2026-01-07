@@ -11,7 +11,7 @@ const LoginPage = () => {
     });
     const [error, setError] = useState('');
 
-    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api-serices.onrender.com';
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -44,7 +44,6 @@ const LoginPage = () => {
         setError('');
     };
 
-    return (
     return (
         <div className="login-page">
             <div className="glass-panel login-card">
